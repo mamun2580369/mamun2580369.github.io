@@ -5,15 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TempMail Pro - Disposable Temporary Email & Profile Suite</title>
     
-    <!-- Browser Tab Favicon -->
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234f46e5'%3E%3Cpath d='M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
-
-
-    <!-- [1] Monetag Official OnClick Popunder Script (Zone: 11688790) -->
+    <!-- [1] Monetag Active Onclick Popunder Script (Zone: 11688790) -->
     <script>(function(s){s.dataset.zone='11688790',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
-    <!-- [2] Monetag Official Vignette Banner Script (Zone: 11688796) -->
+    <!-- [2] Monetag Active Vignette Banner Script (Zone: 11688796) -->
     <script>(function(s){s.dataset.zone='11688796',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
     <!-- Google Fonts -->
@@ -122,10 +120,6 @@
         .btn-danger:hover { background: var(--danger-hover); transform: translateY(-1px); }
         .btn-secondary { background: var(--bg-secondary); color: var(--text-main); border: 1px solid var(--border-color); }
         .btn-secondary:hover { background: var(--border-color); }
-
-        /* Dedicated Dynamic Auto-Reloading Banner Ad Slot */
-        .ad-banner-dynamic-box { width: 100%; min-height: 90px; background: var(--bg-secondary); border: 1px dashed var(--border-color); border-radius: var(--radius-md); margin: 20px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; position: relative; }
-        .ad-tag-label { font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
 
         .utility-action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 25px; }
         .tool-banner-btn { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: var(--transition); }
@@ -294,17 +288,8 @@
                 <button class="btn btn-primary" onclick="copyEmail()">📋 Copy</button>
                 <button class="btn btn-secondary" onclick="openQrModal()">📱 QR</button>
                 <button class="btn btn-danger" onclick="triggerAdForEmailChange()">
-                    🎬 Watch Video Ad & Change Email
+                    🔄 Change Email
                 </button>
-            </div>
-        </div>
-
-        <!-- Dynamic High-CPM Auto-Reloading Banner Ad Space -->
-        <div class="ad-banner-dynamic-box" id="autoReloadBannerSlot">
-            <span class="ad-tag-label">Sponsored Advertisement</span>
-            <div id="dynamicAdInner">
-                <!-- Auto-Refreshed Every 45 Seconds for Maximum Revenue -->
-                <script>(function(s){s.dataset.zone='11688796',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
             </div>
         </div>
 
@@ -589,18 +574,6 @@
     let isSoundEnabled = localStorage.getItem('tmp_sound_enabled') !== 'false';
     let emailInboxStore = JSON.parse(localStorage.getItem('tmp_inbox_cache_24h') || '{}');
     let savedProfileState = JSON.parse(localStorage.getItem('tmp_saved_profile') || 'null');
-
-    // Dynamic Banner Auto-Reload Loop (Every 45 Seconds)
-    setInterval(() => {
-        const slot = document.getElementById('dynamicAdInner');
-        if (slot) {
-            slot.innerHTML = '';
-            const newAd = document.createElement('script');
-            newAd.dataset.zone = '11688796';
-            newAd.src = 'https://n6wxm.com/vignette.min.js';
-            slot.appendChild(newAd);
-        }
-    }, 45000);
 
     function playCrystalChime() {
         if (!isSoundEnabled) return;
@@ -1203,7 +1176,7 @@
         }, 3500);
     }
 
-    // Direct Ad Trigger on Email Change
+    // Direct Safe Change Action
     function triggerAdForEmailChange() {
         generateFreshMailbox();
     }
