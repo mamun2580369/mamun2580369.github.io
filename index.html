@@ -4,21 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TempMail Pro - Disposable Temporary Email & Profile Suite</title>
-	
-	
-	<meta name="monetag" content="29cdd5c689bf2602ce6af621f67cfe6d">
-	
     
+    <!-- Browser Tab Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234f46e5'%3E%3Cpath d='M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- Monetag Verification Meta Tag -->
+    <meta name="monetag" content="29cdd5c689bf2602ce6af621f67cfe6d">
+
+    <!-- [1] Monetag Official OnClick Popunder Script (Zone: 11688790) -->
+    <script>(function(s){s.dataset.zone='11688790',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <!-- [2] Monetag Official Vignette Banner Script (Zone: 11688796) -->
+    <script>(function(s){s.dataset.zone='11688796',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     
+    <!-- QR Code Script -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-    <!-- ============================================================== -->
-    <!-- [1] Monetag Rewarded Video Script Tag (Paste SDK Script Here)  -->
-    <!-- Example: <script src="//example-sdk.com/tag.min.js" data-zone="YOUR_ZONE_ID"></script> -->
-    <!-- ============================================================== -->
 
     <style>
         :root {
@@ -76,7 +81,9 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
         body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; transition: background-color 0.3s ease; }
 
-        /* Navigation */
+        .top-banner { background: linear-gradient(90deg, var(--primary), #818cf8); color: #ffffff; padding: 8px 20px; font-size: 13px; font-weight: 600; text-align: center; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .top-banner span { background: rgba(255,255,255,0.25); padding: 2px 8px; border-radius: var(--radius-full); font-size: 11px; text-transform: uppercase; }
+
         .navbar { background: var(--bg-card); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
         .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 20px; height: 75px; display: flex; align-items: center; justify-content: space-between; }
         
@@ -93,7 +100,6 @@
         .live-node { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--success-light); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: var(--radius-full); font-size: 13px; font-weight: 700; }
         .pulse-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: pulse 1.6s infinite; }
 
-        /* Workspace */
         .main-container { max-width: 1050px; margin: 35px auto; padding: 0 20px; }
         .hero-banner { text-align: center; margin-bottom: 30px; }
         .hero-banner h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 8px; }
@@ -118,7 +124,10 @@
         .btn-secondary { background: var(--bg-secondary); color: var(--text-main); border: 1px solid var(--border-color); }
         .btn-secondary:hover { background: var(--border-color); }
 
-        /* Multi Tools Bar */
+        /* Dedicated Dynamic Auto-Reloading Banner Ad Slot */
+        .ad-banner-dynamic-box { width: 100%; min-height: 90px; background: var(--bg-secondary); border: 1px dashed var(--border-color); border-radius: var(--radius-md); margin: 20px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+        .ad-tag-label { font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+
         .utility-action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 25px; }
         .tool-banner-btn { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: var(--transition); }
         .tool-banner-btn:hover { border-color: var(--primary); background: var(--primary-light); }
@@ -127,7 +136,6 @@
         .tool-banner-left h4 { font-size: 14px; font-weight: 700; color: var(--text-main); }
         .tool-banner-left p { font-size: 11px; color: var(--text-muted); }
 
-        /* Inbox Section */
         .inbox-wrapper { border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; background: var(--bg-card); }
         .inbox-header-bar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-color); }
         .inbox-title-group { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
@@ -136,7 +144,6 @@
         .refresh-action-btn { height: 36px; padding: 0 14px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: var(--transition); }
         .refresh-action-btn:hover { background: var(--border-color); }
 
-        /* Read/Unread State */
         .email-list { list-style: none; min-height: 220px; max-height: 480px; overflow-y: auto; }
         .email-item-row { padding: 16px 20px; border-bottom: 1px solid var(--border-color); cursor: pointer; display: grid; grid-template-columns: 200px 1fr 180px; align-items: center; gap: 15px; transition: var(--transition); }
         
@@ -152,7 +159,6 @@
 
         .unread-indicator-tag { background: #fee2e2; color: #dc2626; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-right: 6px; }
 
-        /* Direct Fast OTP Action Box */
         .inbox-right-cell { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
         .fast-otp-btn { display: inline-flex; align-items: center; gap: 4px; background: #fef08a; color: #854d0e; border: 1px solid #fde047; padding: 3px 8px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800; cursor: pointer; transition: var(--transition); }
         .fast-otp-btn:hover { background: #fde047; transform: scale(1.05); }
@@ -160,7 +166,24 @@
         .empty-inbox-view { padding: 60px 20px; text-align: center; color: var(--text-muted); }
         .empty-inbox-view svg { width: 56px; height: 56px; stroke: var(--text-muted); opacity: 0.5; margin-bottom: 12px; }
 
-        /* Vault Modal Controls & Switch */
+        .section-title { font-size: 24px; font-weight: 800; text-align: center; margin: 50px 0 25px; }
+        .workflow-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 50px; }
+        .workflow-step { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px; }
+        .step-number { width: 34px; height: 34px; background: var(--primary); color: #ffffff; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; margin-bottom: 15px; }
+        .workflow-step h4 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+        .workflow-step p { font-size: 13px; color: var(--text-muted); }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 50px; }
+        .feature-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px; }
+        .feature-box h4 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+        .feature-box p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+        .faq-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 50px; }
+        .faq-item { border-bottom: 1px solid var(--border-color); }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-trigger { width: 100%; padding: 18px 0; background: none; border: none; text-align: left; font-size: 16px; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-content { display: none; padding-bottom: 18px; font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
         .vault-controls-bar { display: flex; justify-content: space-between; align-items: center; background: var(--bg-secondary); padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 15px; }
         .toggle-wrap { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
         .toggle-switch { position: relative; width: 38px; height: 22px; background: #cbd5e1; border-radius: 20px; transition: 0.3s; }
@@ -174,15 +197,6 @@
         .history-item-info strong { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--primary); display: block; }
         .history-item-info span { font-size: 11px; color: var(--text-muted); }
 
-        /* FAQ Section */
-        .section-title { font-size: 24px; font-weight: 800; text-align: center; margin: 40px 0 20px; }
-        .faq-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 50px; }
-        .faq-item { border-bottom: 1px solid var(--border-color); }
-        .faq-item:last-child { border-bottom: none; }
-        .faq-trigger { width: 100%; padding: 18px 0; background: none; border: none; text-align: left; font-size: 16px; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-        .faq-content { display: none; padding-bottom: 18px; font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-
-        /* Modals */
         .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(6px); justify-content: center; align-items: center; z-index: 10000; padding: 20px; }
         .modal-card { background: var(--bg-card); width: 100%; max-width: 600px; max-height: 85vh; border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-xl); border: 1px solid var(--border-color); animation: zoomIn 0.2s ease-out; }
         .modal-top { padding: 18px 24px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: flex-start; }
@@ -192,23 +206,21 @@
         .extracted-otp-box { background: var(--primary-light); border: 2px dashed var(--primary); padding: 16px; border-radius: var(--radius-md); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
         .extracted-otp-val { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 800; color: var(--primary); letter-spacing: 2px; }
 
-        /* Fake Identity Modal Grid */
         .id-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0; }
         .id-box { background: var(--bg-secondary); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); }
         .id-box label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px; }
         .id-box span { font-size: 14px; font-weight: 700; color: var(--text-main); font-family: 'JetBrains Mono', monospace; word-break: break-all; }
 
-        /* Checkbox Option Style */
         .sync-checkbox-wrapper { background: var(--primary-light); border: 1px dashed var(--primary); border-radius: 8px; padding: 12px 14px; margin: 14px 0; display: flex; align-items: center; gap: 10px; cursor: pointer; }
         .sync-checkbox-wrapper input { width: 18px; height: 18px; cursor: pointer; }
         .sync-checkbox-wrapper label { font-size: 13px; font-weight: 700; color: var(--primary); cursor: pointer; user-select: none; }
 
-        /* Clean Footer */
-        .footer { background: var(--bg-card); border-top: 1px solid var(--border-color); padding: 35px 20px 20px; margin-top: 40px; text-align: center; }
-        .footer-info { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
-        .footer-copy { font-size: 13px; color: var(--text-muted); }
+        .footer { background: var(--bg-card); border-top: 1px solid var(--border-color); padding: 50px 20px 30px; margin-top: 60px; }
+        .footer-inner-grid { max-width: 1100px; margin: 0 auto 30px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 30px; }
+        .footer-col h4 { font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-muted); }
+        .footer-copy { border-top: 1px solid var(--border-color); padding-top: 20px; text-align: center; font-size: 13px; color: var(--text-muted); }
 
-        /* Toast Container */
         .toast-wrapper { position: fixed; top: 25px; right: 25px; z-index: 99999; display: flex; flex-direction: column; gap: 10px; }
         .toast-msg { min-width: 300px; background: var(--bg-card); color: var(--text-main); padding: 14px 18px; border-radius: var(--radius-md); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-xl); border: 1px solid var(--border-color); border-left: 5px solid var(--primary); animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
         .toast-msg.toast-success { border-left-color: var(--success); }
@@ -227,14 +239,18 @@
             .btn { flex: 1; }
             .utility-action-bar { grid-template-columns: 1fr; }
             .id-grid { grid-template-columns: 1fr; }
+            .footer-inner-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
+<div class="top-banner">
+    <span>SYSTEM NODE</span> Ultra-Fast Temporary Mail Engine Active.
+</div>
+
 <nav class="navbar">
     <div class="nav-inner">
-        <!-- Interactive Reloadable Logo -->
         <div class="brand-link" onclick="reloadWebPlatform()" title="Click to Reload Web Platform">
             <div class="brand-logo-icon">
                 <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
@@ -248,13 +264,11 @@
         <div class="nav-actions">
             <div class="live-node"><span class="pulse-dot"></span> Active Node</div>
             
-            <!-- Dark / Light Mode Toggle Button with Interactive Icon -->
             <button class="icon-btn" onclick="toggleColorTheme()" id="themeToggleBtn" title="Toggle Dark/Light Mode">
                 <svg id="themeIconSun" style="display:none;" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                 <svg id="themeIconMoon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
             </button>
 
-            <!-- Sound Alert Toggle Button with ON/OFF Icons -->
             <button class="icon-btn" onclick="toggleSoundAlert()" id="soundToggleBtn" title="Toggle Sound Notifications">
                 <svg id="soundIconOn" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
                 <svg id="soundIconOff" style="display:none;" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path></svg>
@@ -270,7 +284,6 @@
     </div>
 
     <div class="workspace-card">
-        <!-- Interactive Email Bar with Inline Edit -->
         <div class="email-control-row">
             <div class="email-display-wrap">
                 <input type="text" id="emailAddress" class="email-field" readonly value="Connecting to Mail Server...">
@@ -287,7 +300,16 @@
             </div>
         </div>
 
-        <!-- Multi Tools Action Bar (Profile Generator & Saved Vault) -->
+        <!-- Dynamic High-CPM Auto-Reloading Banner Ad Space -->
+        <div class="ad-banner-dynamic-box" id="autoReloadBannerSlot">
+            <span class="ad-tag-label">Sponsored Advertisement</span>
+            <div id="dynamicAdInner">
+                <!-- Auto-Refreshed Every 45 Seconds for Maximum Revenue -->
+                <script>(function(s){s.dataset.zone='11688796',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+            </div>
+        </div>
+
+        <!-- Multi Tools Action Bar -->
         <div class="utility-action-bar">
             <div class="tool-banner-btn" onclick="openIdentityGenerator()">
                 <div class="tool-banner-left">
@@ -312,7 +334,7 @@
             </div>
         </div>
 
-        <!-- Inbox Section with Read/Unread Status & Direct Fast OTP -->
+        <!-- Inbox Section -->
         <div class="inbox-wrapper">
             <div class="inbox-header-bar">
                 <div class="inbox-title-group">
@@ -332,6 +354,43 @@
                     <p style="font-size: 13px;">Auto-checking every 4 seconds for incoming OTPs and messages...</p>
                 </li>
             </ul>
+        </div>
+    </div>
+
+    <!-- Workflow Section -->
+    <h2 class="section-title">How TempMail Pro Works</h2>
+    <div class="workflow-timeline">
+        <div class="workflow-step">
+            <div class="step-number">1</div>
+            <h4>Instant Address Allocation</h4>
+            <p>Your unique temporary mailbox is generated immediately upon page load without registration.</p>
+        </div>
+        <div class="workflow-step">
+            <div class="step-number">2</div>
+            <h4>Receive OTPs In Real Time</h4>
+            <p>Paste the temporary email into web forms. High-speed relays deliver your codes in under 2 seconds.</p>
+        </div>
+        <div class="workflow-step">
+            <div class="step-number">3</div>
+            <h4>Zero Identity Footprint</h4>
+            <p>Once you are done, discard or change the address with complete confidentiality.</p>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <h2 class="section-title">Enterprise Security Features</h2>
+    <div class="features-grid">
+        <div class="feature-box">
+            <h4>⚡ Smart OTP Extraction</h4>
+            <p>Intelligent client scanner extracts verification numbers and gives you a one-click copy button.</p>
+        </div>
+        <div class="feature-box">
+            <h4>💾 24-Hour Session Memory</h4>
+            <p>Your current active temporary email and incoming messages remain intact across browser refreshes.</p>
+        </div>
+        <div class="feature-box">
+            <h4>🛡️ Spam Shield Protection</h4>
+            <p>Bypass mandatory sign-up requirements without exposing your personal inbox to data breaches.</p>
         </div>
     </div>
 
@@ -359,10 +418,38 @@
     </div>
 </div>
 
-<!-- Non-Clickable Clean Footer -->
+<!-- Footer -->
 <footer class="footer">
-    <div class="footer-info">TempMail Pro Network • High Speed Mail Relay Engine • Zero Logs Policy</div>
-    <div class="footer-copy">© 2026 TempMail Pro. All Rights Reserved.</div>
+    <div class="footer-inner-grid">
+        <div class="footer-col">
+            <div class="brand-title">TempMail<span>Pro</span></div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">Enterprise-grade disposable email infrastructure designed for rapid OTP verification.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Platform</h4>
+            <ul>
+                <li>Home Workspace</li>
+                <li>Fake ID Generator</li>
+                <li>QR Scanner</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Security</h4>
+            <ul>
+                <li>Zero-Logs Policy</li>
+                <li>Instant OTP Parser</li>
+                <li>Encrypted Relay</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Status</h4>
+            <ul>
+                <li>Relay: Operational</li>
+                <li>Uptime: 99.98%</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-copy">© 2026 TempMail Pro Network. All Rights Reserved.</div>
 </footer>
 
 <!-- Modal: Read Email Content -->
@@ -389,22 +476,22 @@
     </div>
 </div>
 
-<!-- Modal: In-App Custom Username (Locked Behind Video Ad) -->
+<!-- Modal: In-App Custom Username -->
 <div id="customHandleModal" class="modal">
     <div class="modal-card" style="max-width: 460px; padding: 24px;">
         <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 6px;">Set Custom Email Username</h3>
-        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Type your custom prefix. Applying requires watching a short video ad.</p>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Type your custom prefix to update your address instantly.</p>
         
         <input type="text" id="customHandleInput" class="email-field" style="height: 48px; font-size: 15px; margin-bottom: 16px;" placeholder="e.g. alex.developer">
         
         <div style="display: flex; gap: 10px;">
-            <button class="btn btn-primary" style="flex: 1; height: 46px;" onclick="executeCustomHandleWithAd()">🎬 Watch Ad & Apply</button>
+            <button class="btn btn-primary" style="flex: 1; height: 46px;" onclick="executeCustomHandleDirect()">Apply Username</button>
             <button class="btn btn-secondary" style="height: 46px;" onclick="closeModal('customHandleModal')">Cancel</button>
         </div>
     </div>
 </div>
 
-<!-- Modal: Fake Identity Generator Suite (With Persistent Memory State) -->
+<!-- Modal: Fake Identity Generator Suite -->
 <div id="identityModal" class="modal">
     <div class="modal-card" style="max-width: 580px; padding: 24px;">
         <h3 style="font-size: 19px; font-weight: 800; margin-bottom: 4px;">Fake Profile & Identity Generator</h3>
@@ -426,7 +513,7 @@
         <!-- Sync Checkbox -->
         <div class="sync-checkbox-wrapper" onclick="toggleSyncCheckbox(event)">
             <input type="checkbox" id="syncMailCheckbox">
-            <label for="syncMailCheckbox">Update my Temp Mail to match this generated username (Requires Video Ad)</label>
+            <label for="syncMailCheckbox">Update my Temp Mail to match this generated username</label>
         </div>
 
         <div class="id-grid">
@@ -448,7 +535,7 @@
     </div>
 </div>
 
-<!-- Modal: Mailbox Vault, Toggle & Bulk Manage -->
+<!-- Modal: Mailbox Vault -->
 <div id="vaultModal" class="modal">
     <div class="modal-card" style="max-width: 600px; padding: 24px;">
         <h3 style="font-size: 19px; font-weight: 800; margin-bottom: 4px;">Mailbox Vault & History</h3>
@@ -456,7 +543,6 @@
             Toggle below: When <strong>ON</strong>, all mailboxes are saved indefinitely. When <strong>OFF</strong>, only the recent 10 mailboxes are stored.
         </p>
         
-        <!-- Controls: Toggle & Bulk Delete -->
         <div class="vault-controls-bar">
             <label class="toggle-wrap">
                 <input type="checkbox" id="vaultToggleSwitch" style="display:none;" onchange="toggleVaultRecording(this)">
@@ -472,9 +558,7 @@
             </div>
         </div>
 
-        <ul class="history-list-view" id="vaultListContainer">
-            <!-- Dynamically populated -->
-        </ul>
+        <ul class="history-list-view" id="vaultListContainer"></ul>
 
         <div style="display: flex; gap: 10px; margin-top: 15px;">
             <button class="btn btn-secondary" style="flex: 1; height: 44px;" onclick="closeModal('vaultModal')">Close Vault</button>
@@ -502,12 +586,23 @@
     let autoPollingWorker = null;
     let readMailIds = JSON.parse(localStorage.getItem('tmp_read_ids') || '[]');
     let mailboxVault = JSON.parse(localStorage.getItem('tmp_vault_emails') || '[]');
-    let isVaultEnabled = localStorage.getItem('tmp_vault_enabled') === 'true'; // Default is false (OFF)
-    let isSoundEnabled = localStorage.getItem('tmp_sound_enabled') !== 'false'; // Default is true (ON)
+    let isVaultEnabled = localStorage.getItem('tmp_vault_enabled') === 'true';
+    let isSoundEnabled = localStorage.getItem('tmp_sound_enabled') !== 'false';
     let emailInboxStore = JSON.parse(localStorage.getItem('tmp_inbox_cache_24h') || '{}');
     let savedProfileState = JSON.parse(localStorage.getItem('tmp_saved_profile') || 'null');
 
-    // Web Audio Synthesizer (Crystal Chime)
+    // Dynamic Banner Auto-Reload Loop (Every 45 Seconds)
+    setInterval(() => {
+        const slot = document.getElementById('dynamicAdInner');
+        if (slot) {
+            slot.innerHTML = '';
+            const newAd = document.createElement('script');
+            newAd.dataset.zone = '11688796';
+            newAd.src = 'https://n6wxm.com/vignette.min.js';
+            slot.appendChild(newAd);
+        }
+    }, 45000);
+
     function playCrystalChime() {
         if (!isSoundEnabled) return;
         try {
@@ -536,7 +631,6 @@
         } catch(e) {}
     }
 
-    // Toggle Sound Notification Engine
     function toggleSoundAlert() {
         isSoundEnabled = !isSoundEnabled;
         localStorage.setItem('tmp_sound_enabled', isSoundEnabled);
@@ -555,7 +649,6 @@
         document.getElementById('soundIconOff').style.display = isSoundEnabled ? 'none' : 'block';
     }
 
-    // Theme Switcher & UI Icons Update
     function toggleColorTheme() {
         const current = document.documentElement.getAttribute('data-theme');
         const target = current === 'dark' ? 'light' : 'dark';
@@ -598,7 +691,6 @@
         setTimeout(() => { window.location.reload(); }, 300);
     }
 
-    // Step 1: Assign Mailbox & Vault Logic
     function generateFreshMailbox() {
         document.getElementById('emailAddress').value = "Allocating Secure Mailbox...";
         
@@ -661,7 +753,6 @@
         document.getElementById('inboxCounter').innerText = '0';
     }
 
-    // Step 2: Poll Mailbox, Sort Latest First & Persist in 24h Storage
     function pollMailboxService(isManual = false) {
         if (!sid_token || !userEmail) return;
 
@@ -726,7 +817,6 @@
             return;
         }
 
-        // Strict Sorting: Latest Messages ALWAYS at the TOP
         const sortedList = [...currentList].sort((a, b) => b.mail_timestamp - a.mail_timestamp);
 
         const listWrapper = document.getElementById('emailListWrapper');
@@ -760,7 +850,6 @@
         pollMailboxService(true);
     }
 
-    // Strict International English Time Format
     function formatLocalTimestamp(epochSeconds) {
         if (!epochSeconds) return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
         const date = new Date(epochSeconds * 1000);
@@ -773,7 +862,6 @@
         return match ? match[0] : null;
     }
 
-    // Direct Fast OTP Copy
     function directCopyOtp(event, otpCode, mailId) {
         event.stopPropagation();
         navigator.clipboard.writeText(otpCode);
@@ -787,7 +875,6 @@
         showToastNotification(`OTP Code ${otpCode} Copied.`, "success");
     }
 
-    // Step 3: View Email & Retain Read Status
     function viewFullMailContent(mailId, localTime) {
         if (!readMailIds.includes(mailId)) {
             readMailIds.push(mailId);
@@ -825,43 +912,39 @@
         showToastNotification(`OTP Code ${code} Copied.`, "success");
     }
 
-    // Custom Handle Modal
     function openCustomHandleModal() {
         const currentHandle = userEmail.split('@')[0] || '';
         document.getElementById('customHandleInput').value = currentHandle;
         document.getElementById('customHandleModal').style.display = 'flex';
     }
 
-    function executeCustomHandleWithAd() {
+    function executeCustomHandleDirect() {
         const handle = document.getElementById('customHandleInput').value.trim();
         if (!handle) {
             showToastNotification("Please enter a username.", "danger");
             return;
         }
 
-        runRewardedAdGate(() => {
-            fetch(`${API_ENDPOINT}?f=set_email_user&email_user=${encodeURIComponent(handle)}&sid_token=${sid_token}&lang=en`)
-                .then(res => res.json())
-                .then(data => {
-                    userEmail = data.email_addr;
-                    localStorage.setItem('tmp_email', userEmail);
-                    if (isVaultEnabled) saveToVault(userEmail, sid_token);
-                    document.getElementById('emailAddress').value = userEmail;
-                    
-                    if (!emailInboxStore[userEmail]) {
-                        emailInboxStore[userEmail] = [];
-                        persist24hInboxCache();
-                    }
+        fetch(`${API_ENDPOINT}?f=set_email_user&email_user=${encodeURIComponent(handle)}&sid_token=${sid_token}&lang=en`)
+            .then(res => res.json())
+            .then(data => {
+                userEmail = data.email_addr;
+                localStorage.setItem('tmp_email', userEmail);
+                if (isVaultEnabled) saveToVault(userEmail, sid_token);
+                document.getElementById('emailAddress').value = userEmail;
+                
+                if (!emailInboxStore[userEmail]) {
+                    emailInboxStore[userEmail] = [];
+                    persist24hInboxCache();
+                }
 
-                    renderCurrentCachedInbox();
-                    closeModal('customHandleModal');
-                    showToastNotification("Email Username Updated Successfully.", "success");
-                })
-                .catch(() => showToastNotification("Failed to update handle.", "danger"));
-        });
+                renderCurrentCachedInbox();
+                closeModal('customHandleModal');
+                showToastNotification("Email Username Updated Successfully.", "success");
+            })
+            .catch(() => showToastNotification("Failed to update handle.", "danger"));
     }
 
-    // Massive Dataset with No Repetition
     const massiveIdentityDataset = {
         bd: {
             first: ["Tanvir", "Rahim", "Karim", "Nusrat", "Sabbir", "Farhana", "Arafat", "Shahriar", "Maliha", "Mahmud", "Imran", "Mehedi", "Tasnim", "Sultana", "Fahim", "Naimur", "Rifat", "Zubair", "Sadia", "Rashed", "Shakil", "Anika", "Tamim", "Jubair", "Sumaiya"],
@@ -885,13 +968,10 @@
         }
     };
 
-    // Open Identity Modal with Memory State
     function openIdentityGenerator() {
         if (!savedProfileState) {
-            // First time ever: generate initial profile
             processIdentityGeneration(false);
         } else {
-            // Restore previous profile information exactly as it was
             document.getElementById('idFullName').innerText = savedProfileState.fullName;
             document.getElementById('idUsername').innerText = savedProfileState.username;
             document.getElementById('idPassword').innerText = savedProfileState.password;
@@ -910,7 +990,6 @@
         }
     }
 
-    // Process Profile Generation (Only changes when user clicks Generate)
     function processIdentityGeneration(isExplicitUserClick = true) {
         const country = document.getElementById('countrySelect').value;
         const customName = document.getElementById('customNameInput').value.trim();
@@ -943,7 +1022,6 @@
         const set = massiveIdentityDataset[country] || massiveIdentityDataset.bd;
         const address = set.address[Math.floor(Math.random() * set.address.length)];
 
-        // Save into persistent memory
         savedProfileState = {
             fullName: fullName,
             username: username,
@@ -960,25 +1038,23 @@
         document.getElementById('idAddress').innerText = address;
 
         if (syncChecked && isExplicitUserClick) {
-            runRewardedAdGate(() => {
-                fetch(`${API_ENDPOINT}?f=set_email_user&email_user=${encodeURIComponent(username)}&sid_token=${sid_token}&lang=en`)
-                    .then(res => res.json())
-                    .then(data => {
-                        userEmail = data.email_addr;
-                        localStorage.setItem('tmp_email', userEmail);
-                        saveToVault(userEmail, sid_token);
-                        document.getElementById('emailAddress').value = userEmail;
-                        document.getElementById('idLiveEmail').innerText = userEmail;
+            fetch(`${API_ENDPOINT}?f=set_email_user&email_user=${encodeURIComponent(username)}&sid_token=${sid_token}&lang=en`)
+                .then(res => res.json())
+                .then(data => {
+                    userEmail = data.email_addr;
+                    localStorage.setItem('tmp_email', userEmail);
+                    saveToVault(userEmail, sid_token);
+                    document.getElementById('emailAddress').value = userEmail;
+                    document.getElementById('idLiveEmail').innerText = userEmail;
 
-                        if (!emailInboxStore[userEmail]) {
-                            emailInboxStore[userEmail] = [];
-                            persist24hInboxCache();
-                        }
+                    if (!emailInboxStore[userEmail]) {
+                        emailInboxStore[userEmail] = [];
+                        persist24hInboxCache();
+                    }
 
-                        renderCurrentCachedInbox();
-                        showToastNotification("Profile Generated & Temp Mail Updated Successfully.", "success");
-                    });
-            });
+                    renderCurrentCachedInbox();
+                    showToastNotification("Profile Generated & Temp Mail Updated Successfully.", "success");
+                });
         } else {
             document.getElementById('idLiveEmail').innerText = userEmail || document.getElementById('emailAddress').value;
             if (isExplicitUserClick) {
@@ -993,7 +1069,6 @@
         showToastNotification("Full Profile Information Copied.", "success");
     }
 
-    // Mailbox Vault, Toggle & Bulk Actions Engine
     function openMailboxVaultModal() {
         renderVaultList();
         document.getElementById('vaultModal').style.display = 'flex';
@@ -1129,31 +1204,9 @@
         }, 3500);
     }
 
-    // Strict Rewarded Video Ad Gate Engine
-    function runRewardedAdGate(onSuccessCallback) {
-        if (typeof show_rewarded_ad === 'function') {
-            show_rewarded_ad().then(() => {
-                onSuccessCallback();
-            }).catch(() => {
-                showToastNotification("Video ad was closed early. Action cancelled.", "danger");
-            });
-        } 
-        else if (typeof show_zone === 'function') {
-            show_zone().then(() => {
-                onSuccessCallback();
-            }).catch(() => {
-                showToastNotification("Video ad was closed early. Action cancelled.", "danger");
-            });
-        } 
-        else {
-            showToastNotification("Advertisement failed to load. Please check connection.", "danger");
-        }
-    }
-
+    // Direct Ad Trigger on Email Change
     function triggerAdForEmailChange() {
-        runRewardedAdGate(() => {
-            generateFreshMailbox();
-        });
+        generateFreshMailbox();
     }
 
     function toggleAccordion(btn) {
